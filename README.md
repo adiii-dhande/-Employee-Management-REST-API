@@ -1,207 +1,230 @@
-# 🚀 Employee Management REST API
+# 🚀 Employee Management System
 
-### A Simple Java Backend Application | Spring Boot · REST API · MySQL
+### Core Java | OOP | JDBC | MySQL | Basic Spring Boot
 
 <p align="center">
   <img src="https://img.shields.io/badge/Java-17-orange?logo=openjdk&logoColor=white" />
-  <img src="https://img.shields.io/badge/Spring_Boot-3.x-6DB33F?logo=springboot&logoColor=white" />
+  <img src="https://img.shields.io/badge/OOP-Concepts-blue" />
   <img src="https://img.shields.io/badge/MySQL-Database-4479A1?logo=mysql&logoColor=white" />
-  <img src="https://img.shields.io/badge/Maven-Build-C71A36?logo=apachemaven&logoColor=white" />
-  <img src="https://img.shields.io/badge/API-REST-blue?logo=fastapi&logoColor=white" />
-  <img src="https://img.shields.io/badge/Testing-JUnit_5-25A162?logo=junit5&logoColor=white" />
+  <img src="https://img.shields.io/badge/Spring_Boot-Basic-6DB33F?logo=springboot&logoColor=white" />
+  <img src="https://img.shields.io/badge/JDBC-Database_Access-red" />
+  <img src="https://img.shields.io/badge/JUnit-Testing-25A162?logo=junit5&logoColor=white" />
 </p>
 
 <p align="center">
-  <b>A beginner-friendly backend project demonstrating Java, OOP concepts, RESTful API development, database integration, and unit testing.</b>
+  A beginner-friendly Java application to manage employee records using Core Java, Object-Oriented Programming, JDBC, and basic REST API functionality.
 </p>
 
 ---
 
 ## 📌 About The Project
 
-The **Employee Management REST API** is a basic backend application developed using Java and Spring Boot.
+The **Employee Management System** is a beginner-level Java development project designed to perform basic employee record management operations.
 
-It provides RESTful endpoints to manage employee records, allowing users to create, retrieve, update, and delete employee information.
+The application allows users to add, view, search, update, and delete employee information.
 
-The application uses MySQL for persistent data storage and follows a simple layered architecture to maintain clean and organized code.
+The main focus of this project is to strengthen Core Java programming, understand OOP principles, work with MySQL using JDBC, and gain basic exposure to REST API development using Spring Boot.
 
 ## ✨ Features
 
 | Feature | Description |
 |---|---|
-| ➕ Create Employee | Add new employee records |
-| 📋 View Employees | Retrieve all employee records |
-| 🔍 Search Employee | Find employees using their ID |
-| ✏️ Update Employee | Modify existing employee details |
+| ➕ Add Employee | Register a new employee |
+| 📋 View Employees | Display all employee records |
+| 🔍 Search Employee | Find an employee using ID |
+| ✏️ Update Employee | Modify employee information |
 | 🗑️ Delete Employee | Remove employee records |
-| 🗄️ Database Integration | Store records in MySQL |
-| 🧪 Unit Testing | Test basic application functionality |
+| 💾 Database Connectivity | Store records using MySQL and JDBC |
+| 🌐 REST API | Perform basic employee operations through HTTP requests |
+| 🧪 Unit Testing | Test basic Java functionality |
 
-## 🛠️ Tech Stack
+## 🛠️ Technologies & Tools
 
-| Category | Technologies |
+| Category | Technology |
 |---|---|
-| Language | Java 17 |
-| Framework | Spring Boot 3.x |
-| API Development | Spring Web, REST API |
+| Programming Language | Java 17 |
+| Core Concepts | OOP, Collections, Exception Handling |
+| Database Connectivity | JDBC |
 | Database | MySQL |
-| ORM | Spring Data JPA, Hibernate |
+| API Development | Basic REST API |
+| Framework | Basic Spring Boot |
+| Testing | JUnit 5, Postman |
 | Build Tool | Maven |
-| API Testing | Postman |
-| Unit Testing | JUnit 5 |
 | Version Control | Git & GitHub |
 
-## 🏗️ Application Architecture
+## 🧠 Core Java Concepts Used
 
-The project follows a layered architecture to separate responsibilities and make the application easier to understand and maintain.
+This project focuses primarily on fundamental Java programming concepts.
+
+- Classes and Objects
+- Constructors and Methods
+- Encapsulation
+- Inheritance
+- Polymorphism
+- Abstraction
+- Interfaces
+- ArrayList and Collections
+- Exception Handling
+- Basic SQL Queries
+- JDBC Connectivity
+
+## 🏗️ Application Workflow
 
 ```mermaid
 flowchart TD
-    A["👤 Client / Postman"] --> B["🌐 REST Controller"]
-    B --> C["⚙️ Service Layer"]
-    C --> D["📦 Repository Layer"]
-    D --> E[("🗄️ MySQL Database")]
-
-    style A fill:#dbeafe,stroke:#2563eb,color:#111827
-    style B fill:#dcfce7,stroke:#16a34a,color:#111827
-    style C fill:#fef3c7,stroke:#d97706,color:#111827
-    style D fill:#f3e8ff,stroke:#9333ea,color:#111827
-    style E fill:#fee2e2,stroke:#dc2626,color:#111827
+    A["👤 User"] --> B["Employee Management Application"]
+    B --> C["Core Java Business Logic"]
+    C --> D["JDBC Connectivity"]
+    D --> E[("MySQL Database")]
+    B -.-> F["Basic REST API"]
 ```
 
-### 📂 Project Structure
+## 📂 Project Structure
 
 ```text
-employee-management-rest-api/
+employee-management-system/
 │
 ├── src/
 │   ├── main/
 │   │   ├── java/
 │   │   │   └── com/example/employee/
-│   │   │       ├── controller/
+│   │   │       ├── model/
+│   │   │       │   └── Employee.java
+│   │   │       ├── dao/
+│   │   │       │   └── EmployeeDAO.java
 │   │   │       ├── service/
-│   │   │       ├── repository/
-│   │   │       ├── entity/
-│   │   │       └── EmployeeApplication.java
+│   │   │       │   └── EmployeeService.java
+│   │   │       ├── controller/
+│   │   │       │   └── EmployeeController.java
+│   │   │       └── Main.java
 │   │   │
 │   │   └── resources/
 │   │       └── application.properties
 │   │
 │   └── test/
 │       └── java/
-│           └── com/example/employee/
 │
 ├── pom.xml
 └── README.md
 ```
 
-## 🔗 REST API Documentation
+## 🗄️ Database Design
+
+**Database Name:** `employee_management`
+
+### Employee Table
+
+| Column | Data Type | Description |
+|---|---|---|
+| id | INT | Employee ID (Primary Key) |
+| name | VARCHAR(100) | Employee Name |
+| email | VARCHAR(100) | Employee Email |
+| department | VARCHAR(100) | Department |
+| salary | DOUBLE | Employee Salary |
+
+### Create Database
+
+```sql
+CREATE DATABASE employee_management;
+
+USE employee_management;
+
+CREATE TABLE employees (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100),
+    department VARCHAR(100),
+    salary DOUBLE
+);
+```
+
+## 🌐 Basic REST API Endpoints
+
+The project includes simple REST endpoints for employee management.
 
 **Base URL:** `http://localhost:8080`
 
 | HTTP Method | Endpoint | Operation |
 |---|---|---|
-| 🟢 POST | `/employees` | Create employee |
-| 🔵 GET | `/employees` | Get all employees |
-| 🔵 GET | `/employees/{id}` | Get employee by ID |
-| 🟠 PUT | `/employees/{id}` | Update employee |
-| 🔴 DELETE | `/employees/{id}` | Delete employee |
+| POST | `/employees` | Add Employee |
+| GET | `/employees` | View All Employees |
+| GET | `/employees/{id}` | Search Employee |
+| PUT | `/employees/{id}` | Update Employee |
+| DELETE | `/employees/{id}` | Delete Employee |
 
-### 📥 Sample Request
-
-**POST** `/employees`
+### Sample JSON Request
 
 ```json
 {
   "name": "Rahul Sharma",
   "email": "rahul@gmail.com",
   "department": "IT",
-  "salary": 35000
+  "salary": 30000
 }
 ```
 
-## ⚙️ Getting Started
+## ⚙️ Installation & Setup
 
-Follow these steps to run the project locally.
-
-### 1️⃣ Prerequisites
+### Prerequisites
 
 - Java JDK 17
-- IntelliJ IDEA or Eclipse
 - MySQL Server
+- IntelliJ IDEA or Eclipse
 - Maven
 - Postman
+- Git
 
-### 2️⃣ Clone Repository
+### 1. Clone Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/employee-management-rest-api.git
+git clone https://github.com/YOUR_USERNAME/employee-management-system.git
 ```
 
-### 3️⃣ Create Database
+### 2. Create MySQL Database
 
-```sql
-CREATE DATABASE employee_management;
-```
+Execute the SQL commands provided in the Database Design section.
 
-### 4️⃣ Configure Database
+### 3. Configure Database Connection
 
-Update `src/main/resources/application.properties`:
+For JDBC, configure your database connection using your MySQL credentials.
+
+For the basic Spring Boot REST API module, update `application.properties`:
 
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/employee_management
 spring.datasource.username=YOUR_USERNAME
 spring.datasource.password=YOUR_PASSWORD
-
-spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true
-
-server.port=8080
 ```
 
-### 5️⃣ Run Application
+### 4. Run Application
+
+Run the main Java application from your IDE.
+
+For the Spring Boot REST API module, run:
 
 ```bash
 mvn spring-boot:run
 ```
 
-Application runs at:
+The API will be available at:
 
 `http://localhost:8080`
 
 ## 🧪 Testing
 
-The REST endpoints can be tested using Postman.
+The application can be tested using:
 
-Basic unit tests can be written using JUnit 5 to verify:
-
-- Employee creation.
-- Employee retrieval.
-- Employee update.
-- Employee deletion.
-- Handling invalid employee IDs.
-
-## 🧠 Concepts Learned
-
-- Core Java Programming
-- Object-Oriented Programming (OOP)
-- Classes, Objects and Constructors
-- Encapsulation, Inheritance and Polymorphism
-- Interfaces and Exception Handling
-- Spring Boot Fundamentals
-- REST API Development
-- HTTP Methods and Status Codes
-- MySQL Database Connectivity
-- Basic Unit Testing with JUnit
-- Git and GitHub
+- JUnit 5 for basic unit testing.
+- Postman for REST API testing.
+- MySQL queries for database verification.
 
 ## 🚀 Future Enhancements
 
-- Input validation.
-- Global exception handling.
-- Employee search functionality.
-- Logging implementation.
-- Basic AWS deployment.
+- Add input validation.
+- Improve exception handling.
+- Add employee search by department.
+- Add basic logging.
+- Explore AWS deployment.
 
 ## 👨‍💻 Author
 
@@ -212,7 +235,7 @@ Basic unit tests can be written using JUnit 5 to verify:
 ---
 
 <p align="center">
+  ☕ Built with Java | Focused on Learning Backend Development
+  <br/><br/>
   ⭐ If you find this project useful, consider giving it a star!
-  <br/>
-  <b>Built with Java ☕ and Spring Boot</b>
 </p>
