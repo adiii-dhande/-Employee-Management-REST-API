@@ -121,8 +121,8 @@ Successful create returns `201 Created`; reads and updates return `200 OK`; succ
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/YOUR_USERNAME/employee-management-system.git
-cd employee-management-system
+git clone https://github.com/adiii-dhande/-Employee-Management-REST-API.git
+cd -Employee-Management-REST-API
 ```
 
 ### 2. Create the database
